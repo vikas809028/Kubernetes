@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: notes-app-deplyment
+  name: notes-app-deployment
   labels:
     app: notes-app
   namespace: nginx
@@ -20,6 +20,13 @@ spec:
         image: vikastiwari8090/notes-app-k8s
         ports:
         - containerPort: 8000
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
         livenessProbe:
           httpGet:
             path: /
